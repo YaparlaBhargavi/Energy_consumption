@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+
+            /* 🔥 ENERGY PLANT BACKGROUND */
+            background: url("{{ url_for('static', filename='energy-bg.jpg') }}")
+                        no-repeat center center fixed;
+            background-size: cover;
+
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* 🔥 DARK OVERLAY */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        h1 {
+            font-size: 46px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            padding: 60px 30px;
+        }
+
+        /* 💎 GLASS CONTAINER */
+        .glass {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(18px);
+            border-radius: 26px;
+            padding: 45px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+            max-width: 1000px;
+            width: 95%;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+
+        /* INDUSTRIES */
+        .industry-scroll {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 25px 10px;
+            margin-top: 30px;
+        }
+
+        .industry-card {
+            min-width: 180px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 30px 20px;
+            transition: 0.3s ease;
+        }
+
+        .industry-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            background: rgba(255,255,255,0.18);
+        }
+
+        .industry-icon {
+            font-size: 72px;
+            margin-bottom: 12px;
+        }
+
+        /* ADVANTAGES */
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 26px;
+            margin-top: 35px;
+        }
+
+        .adv-card {
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 26px;
+            transition: 0.3s ease;
+        }
+
+        .adv-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255,255,255,0.18);
+        }
+
+        .adv-icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            margin-top: 40px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* CONTROL BAR */
+        .control-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .control-btn {
+            border: none;
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            transition: 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .glass { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- CONTROL BAR -->
+<div class="control-bar">
+    <button class="control-btn" onclick="startVoice()">🎙 Voice</button>
+    <button class="control-btn" onclick="toggleTheme()">🌙 / ☀️</button>
+</div>
+
+<div class="center">
+    <div class="glass">
+
+        <h1>About This Application</h1>
+
+        <p>
+            This application predicts machine-level energy consumption using
+            Machine Learning and transforms raw industrial data into
+            meaningful visual insights.
+        </p>
+
+        <div class="quote">
+            “You can’t improve what you don’t measure — energy insight is the first step to efficiency.”
+        </div>
+
+        <h2>🏭 Industries That Benefit</h2>
+
+        <div class="industry-scroll">
+            <div class="industry-card"><div class="industry-icon">🏭</div>Manufacturing</div>
+            <div class="industry-card"><div class="industry-icon">🚗</div>Automotive</div>
+            <div class="industry-card"><div class="industry-icon">🏗️</div>Heavy Industry</div>
+            <div class="industry-card"><div class="industry-icon">⚡</div>Energy Plants</div>
+            <div class="industry-card"><div class="industry-icon">🤖</div>Smart Factories</div>
+        </div>
+
+        <h2>🌟 Key Advantages</h2>
+
+        <div class="adv-grid">
+            <div class="adv-card"><div class="adv-icon">⚡</div>Energy Optimization</div>
+            <div class="adv-card"><div class="adv-icon">📉</div>Early Detection</div>
+            <div class="adv-card"><div class="adv-icon">🧠</div>Smart Decisions</div>
+            <div class="adv-card"><div class="adv-icon">💰</div>Cost Reduction</div>
+            <div class="adv-card"><div class="adv-icon">⏱️</div>Efficiency Boost</div>
+            <div class="adv-card"><div class="adv-icon">🌱</div>Sustainability</div>
+        </div>
+
+        <a href="/menu" class="btn">⬅ Back to Menu</a>
+
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US";
+    window.speechSynthesis.speak(msg);
+}
+
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition works only in Chrome.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+
+    speak("Listening. Please say a command.");
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+
+        if (command.includes("dashboard"))
+            location.href = "/dashboard";
+        else if (command.includes("predict"))
+            location.href = "/predict";
+        else if (command.includes("menu"))
+            location.href = "/menu";
+        else
+            speak("Please say dashboard, predict energy, or menu");
+    };
+}
+</script>
+
+</body>
+</html>

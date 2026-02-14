@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Energy Dashboard</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+
+        /* 🔥 ENERGY BACKGROUND */
+        background: url("{{ url_for('static', filename='energy-bg.jpg') }}")
+                    no-repeat center center fixed;
+        background-size: cover;
+
+        min-height: 100vh;
+        color: #ffffff;
+    }
+
+    /* 🔥 DARK OVERLAY */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        z-index: -1;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    h1 {
+        font-size: 38px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        opacity: 0.9;
+    }
+
+    .center {
+        display: flex;
+        justify-content: center;
+        padding: 60px 30px;
+    }
+
+    /* 💎 GLASS DASHBOARD */
+    .glass {
+        background: rgba(0,0,0,0.65);
+        backdrop-filter: blur(18px);
+        border-radius: 26px;
+        padding: 40px;
+        width: 95%;
+        max-width: 1200px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    /* KPI cards */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+        margin: 25px 0;
+    }
+
+    .kpi-card {
+        background: rgba(255,255,255,0.15);
+        border-radius: 18px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.3s ease;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.22);
+    }
+
+    .kpi-card h2 {
+        margin: 8px 0 0 0;
+    }
+
+    /* Graph containers */
+    .graph {
+        background: rgba(255,255,255,0.08);
+        border-radius: 18px;
+        padding: 20px;
+        margin-top: 28px;
+    }
+
+    .graph img {
+        width: 100%;
+        max-height: 380px;
+        object-fit: contain;
+        border-radius: 14px;
+    }
+
+    .btn {
+        margin-top: 35px;
+        padding: 14px 36px;
+        font-size: 18px;
+        font-family: 'Montserrat', sans-serif;
+        color: #fff;
+        border-radius: 40px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff6a00, #ee0979);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+        h1 { font-size: 28px; }
+        .graph img { max-height: 280px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="center">
+    <div class="glass">
+
+        <h1>📊 Energy Consumption Dashboard</h1>
+        <p>Machine Learning based analysis using <b>Random Forest Regression</b>.</p>
+
+        <!-- KPI SECTION -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <h3>⚡ Average Energy</h3>
+                <h2>{{ avg_energy }} kWh</h2>
+            </div>
+
+            <div class="kpi-card">
+                <h3>🚀 Maximum Energy</h3>
+                <h2>{{ max_energy }} kWh</h2>
+            </div>
+
+            <div class="kpi-card">
+                <h3>🎯 R² Score</h3>
+                <h2>{{ r2 }}</h2>
+            </div>
+
+            <div class="kpi-card">
+                <h3>📉 MAE</h3>
+                <h2>{{ mae }}</h2>
+            </div>
+
+            <div class="kpi-card">
+                <h3>📐 RMSE</h3>
+                <h2>{{ rmse }}</h2>
+            </div>
+        </div>
+
+        <!-- GRAPH 1 -->
+        <div class="graph">
+            <h3>Actual vs Predicted Energy</h3>
+            <p>Points close to the diagonal indicate better accuracy.</p>
+            {% if plot1 %}
+                <img src="data:image/png;base64,{{ plot1 }}">
+            {% else %}
+                <p>Graph unavailable</p>
+            {% endif %}
+        </div>
+
+        <!-- GRAPH 2 -->
+        <div class="graph">
+            <h3>Residual Error Distribution</h3>
+            <p>Errors should be centered around zero.</p>
+            {% if plot2 %}
+                <img src="data:image/png;base64,{{ plot2 }}">
+            {% else %}
+                <p>Graph unavailable</p>
+            {% endif %}
+        </div>
+
+        <!-- GRAPH 3 -->
+        <div class="graph">
+            <h3>Feature Importance</h3>
+            <p>Most influential parameters affecting energy consumption.</p>
+            {% if plot3 %}
+                <img src="data:image/png;base64,{{ plot3 }}">
+            {% else %}
+                <p>Graph unavailable</p>
+            {% endif %}
+        </div>
+
+        <a href="/menu" class="btn">⬅ Back to Menu</a>
+
+    </div>
+</div>
+
+</body>
+</html>

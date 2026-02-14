@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manufacturing Energy App</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+
+            /* 🔥 FULL SCREEN GIF BACKGROUND */
+            background: url("{{ url_for('static', filename='bg.gif') }}")
+                        no-repeat center center fixed;
+            background-size: cover;
+
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* 🔥 DARK OVERLAY */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: -1;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 52px;
+            margin-bottom: 14px;
+        }
+
+        p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 28px;
+        }
+
+        /* 💎 GLASS CARD */
+        .glass {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(18px);
+            border-radius: 26px;
+            padding: 50px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+
+            max-width: 900px;
+            width: 90%;
+
+            margin: 120px auto;
+            text-align: center;
+
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        /* 🚀 BUTTON */
+        .btn {
+            padding: 14px 40px;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* 🔥 TOP CONTROL BAR */
+        .control-bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 14px;
+            padding: 10px 14px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 1000;
+        }
+
+        .control-btn {
+            border: none;
+            cursor: pointer;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            transition: 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ✨ ANIMATION */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .glass { padding: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- CONTROL BAR -->
+<div class="control-bar">
+    <button class="control-btn" onclick="startVoice()">🎙 Voice</button>
+
+</div>
+
+<!-- MAIN CARD -->
+<div class="glass">
+    <h1>🏭 Manufacturing Energy Prediction</h1>
+
+    <p>
+        AI-powered energy optimization platform designed to help industries
+        reduce waste, cut costs, and improve efficiency.
+    </p>
+
+    <a href="/menu" class="btn">🚀 Launch Dashboard</a>
+</div>
+
+
+<script>
+function speak(text) {
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = "en-US";
+    window.speechSynthesis.speak(msg);
+}
+
+function startVoice() {
+    if (!('webkitSpeechRecognition' in window)) {
+        alert("Voice recognition works only in Chrome.");
+        return;
+    }
+
+    const recognition = new webkitSpeechRecognition();
+    recognition.lang = "en-US";
+
+    speak("Listening. Please say a command.");
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+
+        if (command.includes("home"))
+            location.href = "/home";
+        else if (command.includes("dashboard"))
+            location.href = "/dashboard";
+        else if (command.includes("predict"))
+            location.href = "/predict";
+        else if (command.includes("menu"))
+            location.href = "/menu";
+        else
+            speak("Please say home, dashboard, predict, or menu");
+    };
+}
+</script>
+
+</body>
+</html>
