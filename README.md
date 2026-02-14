@@ -208,6 +208,7 @@ python app.py
 4️⃣ Open in Browser
 http://127.0.0.1:5000
 
+---
 🔥 Challenges Faced
 
 During the development of this project, several practical and technical challenges were addressed:
@@ -224,6 +225,7 @@ During the development of this project, several practical and technical challeng
 
 🧠 Balancing ML performance with industrial logic rules
 
+--- 
 🚀 Applications
 
 This system can be applied in:
@@ -238,12 +240,14 @@ This system can be applied in:
 
 🎓 Academic Machine Learning Deployment Projects
 
+---
 🛠 Technologies Used
 Category	Tools
 Programming	Python
 Web Framework	Flask
 Machine Learning	Scikit-learn (Random Forest)
 Data Handling	Pandas, NumPy
+---
 Visualization	Matplotlib, Seaborn
 Frontend	HTML, CSS
 👩‍💻 Author
